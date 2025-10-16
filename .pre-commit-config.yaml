@@ -1,0 +1,10 @@
+[core]
+repo = git@github.com:yourusername/selenium-scraper.git
+
+[build-system]
+requires = ["setuptools", "wheel"]
+
+[[tool.poetry.source]]
+name = "pypi"
+url = "https://pypi.org/simple"
+default = true
