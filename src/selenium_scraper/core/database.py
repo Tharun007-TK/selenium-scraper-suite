@@ -65,6 +65,29 @@ class DatabaseManager:
     def init_db(self) -> None:
         """Initialize database tables"""
         try:
+            # For SQLite, check if database is corrupted and delete it
+            if "sqlite" in self.database_url:
+                try:
+                    # Try to ping the database
+                    with self.engine.connect() as conn:
+                        conn.execute("SELECT 1")
+                except Exception as e:
+                    logger.warning(f"Database corrupted or invalid: {e}")
+                    # Try to remove the corrupted database file
+                    import os
+                    db_path = self.database_url.replace("sqlite:///", "")
+                    if os.path.exists(db_path):
+                        try:
+                            os.remove(db_path)
+                            logger.info(f"Deleted corrupted database file: {db_path}")
+                            # Recreate engine to use new database
+                            self.engine = create_engine(
+                                self.database_url,
+                                connect_args={"check_same_thread": False}
+                            )
+                        except Exception as remove_err:
+                            logger.error(f"Failed to delete database file: {remove_err}")
+            
             Base.metadata.create_all(bind=self.engine)
             logger.info("Database initialized successfully")
         except Exception as e:

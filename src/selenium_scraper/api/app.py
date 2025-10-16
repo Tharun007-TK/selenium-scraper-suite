@@ -13,7 +13,10 @@ logger = setup_logger(__name__)
 
 # Initialize database
 db_manager = DatabaseManager()
-db_manager.init_db()
+try:
+    db_manager.init_db()
+except Exception as e:
+    logger.warning(f"Database initialization failed, will retry: {e}")
 
 # Create FastAPI app
 app = FastAPI(

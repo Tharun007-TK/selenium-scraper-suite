@@ -318,6 +318,24 @@ Once the API is running, visit:
    gunicorn ... --workers 4
    ```
 
+## Learning Resources
+
+This project was built with inspiration and guidance from the following resources:
+
+### Web Scraping Fundamentals
+- **[Web Scraping 101: What You Need to Know](https://www.byperth.com/2018/04/25/guide-web-scraping-101-what-you-need-to-know-and-how-to-scrape-with-python-selenium-webdriver/)** - Comprehensive guide covering the basics of web scraping with Python and Selenium WebDriver, including best practices and ethical considerations.
+
+### Project-Based Learning
+- **[Awesome Project-Based Learning](https://github.com/practical-tutorials/project-based-learning)** - A curated collection of project-based tutorials across multiple programming languages and technologies. This repository provided excellent examples of structuring real-world applications.
+
+### Additional Resources
+For those looking to learn more about the technologies used in this project:
+
+- **Selenium Documentation**: https://www.selenium.dev/documentation/
+- **FastAPI Documentation**: https://fastapi.tiangolo.com/
+- **Streamlit Documentation**: https://docs.streamlit.io/
+- **SQLAlchemy Documentation**: https://docs.sqlalchemy.org/
+
 ## Contributing
 
 1. Fork the repository
@@ -347,3 +365,7 @@ For issues, questions, or suggestions:
 - SQLAlchemy database models
 - Comprehensive test suite
 - Docker support
+
+## Acknowledgments
+
+Special thanks to the open-source community and the creators of the tutorials and resources that made this project possible. This project demonstrates practical applications of web scraping techniques while following best practices for production-ready software development.
